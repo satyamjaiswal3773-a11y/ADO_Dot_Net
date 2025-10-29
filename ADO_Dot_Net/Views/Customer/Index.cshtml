@@ -1,0 +1,65 @@
+﻿@model IEnumerable<CommonLayer.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customer List";
+}
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container mt-4">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-people-fill"></i> Customer List</h4>
+            <a asp-action="Create" class="btn btn-light btn-sm">
+                <i class="bi bi-plus-circle"></i> Add New Customer
+            </a>
+        </div>
+
+        <div class="card-body bg-white">
+            <table class="table table-hover table-bordered align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.Cid)</th>
+                        <th>@Html.DisplayNameFor(model => model.Name)</th>
+                        <th>@Html.DisplayNameFor(model => model.Age)</th>
+                        <th>@Html.DisplayNameFor(model => model.MobileNumber)</th>
+                        <th>@Html.DisplayNameFor(model => model.Adderess)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Cid</td>
+                            <td>@item.Name</td>
+                            <td>@item.Age</td>
+                            <td>@item.MobileNumber</td>
+                            <td>@item.Adderess</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Cid" class="btn btn-warning btn-sm me-1">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Cid" class="btn btn-info btn-sm text-white me-1">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Cid"
+                                   onclick="return confirm('Are you sure you want to delete this record?')"
+                                   class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-light text-end">
+            <small class="text-muted">Total Records: @Model.Count()</small>
+        </div>
+    </div>
+</div>
+
